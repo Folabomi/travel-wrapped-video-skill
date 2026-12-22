@@ -24,7 +24,7 @@ All paths below are relative to this skill's directory (the folder that contains
 - Because the renderer and asset fetcher are bundled, the agent does not need to write the globe projection, tile blending, camera or HUD code from scratch: it prepares the trips JSON, runs the two scripts, and does QA.
 
 ## Quickstart (bundled scripts)
-`~bash
+```bash
 pip install -r requirements.txt
 
 # 1. Download + cache satellite tiles and real road/rail routes
@@ -42,13 +42,13 @@ python3 scripts/render_wrapped.py render --trips examples/trips.example.json --a
 # Optional audits
 python3 scripts/render_wrapped.py verify --trips examples/trips.example.json --assets-dir assets
 python3 scripts/render_wrapped.py checklayout --trips examples/trips.example.json --assets-dir assets
-`~
+```
 Every script uses argparse: `--help` (and calling `render_wrapped.py` with no subcommand) only prints help and exits 0. `render` refuses to overwrite an existing MP4 unless `--overwrite` is passed, so keep earlier cuts as backups.
 
 ## Inputs to Gather First
 1. **Verified chronological legs** for the target year (from email confirmations, calendar/flight-tracker sync, or a user-provided list). Write them as a trips JSON with this schema:
 
-`~json
+```json
 {
   "year": 2026,
   "title": "A Year in Motion",
@@ -65,7 +65,7 @@ Every script uses argparse: `--help` (and calling `render_wrapped.py` with no su
     }
   ]
 }
-`~
+```
    - `mode`: `flight` | `train` | `bus` | `car`. `status`: `completed` | `upcoming` (upcoming legs get a subtle BOOKED badge).
    - `*_country`: ISO 3166-1 alpha-2 code (drives the flag and the country count). `carrier` is optional.
    - Latitude/longitude can be the airport, station or city centre; ground routes are snapped onto the pins.
