@@ -1,0 +1,7 @@
+assets/
+output/
+*.mp4
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
